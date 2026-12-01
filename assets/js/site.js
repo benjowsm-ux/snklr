@@ -23,8 +23,16 @@
     const c = (img.currentSrc || img.src).includes('hero-mobile') ? CROPS.portrait : CROPS.desktop;
     const W = hero.clientWidth, H = hero.clientHeight;
     const s = Math.max(W / iw, H / ih), rw = iw * s, rh = ih * s;
+    // portrait: sit the watch in the middle of the space between the top bar and the copy,
+    // measured on this screen, so the label never creeps into it on shorter phones
+    let ty = c.ty * H;
+    if (c === CROPS.portrait) {
+      const top = document.querySelector('.bar').offsetHeight;
+      const label = hero.querySelector('.hero__label').offsetTop;
+      ty = (top + label) / 2;
+    }
     const ox = Math.min(0, Math.max(W - rw, c.tx * W - c.u * rw));
-    const oy = Math.min(0, Math.max(H - rh, c.ty * H - c.v * rh));
+    const oy = Math.min(0, Math.max(H - rh, ty - c.v * rh));
     const wx = ox + c.u * rw, wy = oy + c.v * rh;
     img.style.objectPosition = `${ox}px ${oy}px`;
     img.style.transformOrigin = `${wx}px ${wy}px`;
@@ -35,6 +43,7 @@
   img.addEventListener('load', place);
   if (img.complete) place();
   addEventListener('resize', place);
+  document.fonts?.ready.then(place);   // the headline's wrap moves the label
 
   /* ---- depth: the photo drifts a few pixels against the mouse ---- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
