@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="SNKLR">
+  <!-- The S is the diamond: crown top, across the girdle, down the pavilion to the point,
+       with one gap on the crown and one on the pavilion. Facets sit faint behind it. -->
+  <g fill="none" stroke="#4F86FF" stroke-linejoin="miter" stroke-miterlimit="10">
+    <path d="M62 36L80 78L100 36L120 78L138 36M80 78L100 176M120 78L100 176" stroke-width="2" opacity=".35"/>
+    <path d="M162 60L138 36H62L20 78H180L100 176L76 146.6" stroke-width="9" stroke-linecap="butt"/>
+  </g>
+</svg>
