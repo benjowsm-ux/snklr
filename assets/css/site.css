@@ -389,23 +389,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .sheet__social { display: flex; margin-top: 16px; }
   #searchBtn { display: none; }
 
-  /* same composition as desktop: full-height portrait photo (hero-mobile.jpg), watch upper right,
-     velvet from the left, copy over the faded side */
+  /* the photo is the whole screen (hero-mobile.jpg runs the suit down into its own navy shadow),
+     copy over the lower part; only a soft navy shade behind the words, no panel, no edge */
   .hero { min-height: max(640px, 100svh); }
   .hero__velvet {
     background:
-      linear-gradient(0deg, var(--ink) 0%, rgba(11, 11, 13, .55) 12%, rgba(11, 11, 13, 0) 30%),
-      linear-gradient(100deg,
-        rgba(7, 7, 9, .9) 0%,
-        rgba(7, 7, 9, .78) 16%,
-        rgba(7, 7, 9, .56) 30%,
-        rgba(7, 7, 9, .3) 42%,
-        rgba(7, 7, 9, .1) 52%,
-        rgba(7, 7, 9, 0) 60%),
-      linear-gradient(180deg, rgba(7, 7, 9, .7) 0%, rgba(7, 7, 9, 0) 14%),
-      radial-gradient(circle at var(--wx, 68%) var(--wy, 40%),
-        rgba(7, 7, 9, 0) calc(var(--wr, 80px) * 1.5),
-        rgba(7, 7, 9, .45) calc(var(--wr, 80px) * 4));
+      linear-gradient(0deg,
+        rgba(6, 6, 14, .88) 0%,
+        rgba(6, 6, 14, .7) 18%,
+        rgba(6, 6, 14, .42) 34%,
+        rgba(6, 6, 14, .16) 46%,
+        rgba(6, 6, 14, 0) 56%),
+      linear-gradient(180deg, rgba(7, 7, 9, .6) 0%, rgba(7, 7, 9, 0) 14%),
+      radial-gradient(circle at var(--wx, 58%) var(--wy, 36%),
+        rgba(7, 7, 9, 0) calc(var(--wr, 100px) * 1.5),
+        rgba(7, 7, 9, .3) calc(var(--wr, 100px) * 4));
   }
   .hero__copy { width: auto; max-width: 340px; margin: 0 var(--gutter) 44px; }
   .hero__label { margin-bottom: 14px; font-size: .62rem; }

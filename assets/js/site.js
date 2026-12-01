@@ -15,7 +15,7 @@
      then publish its screen position for the light, glint and vignette. */
   const CROPS = {
     desktop: { u: .66, v: .56, r: .093, tx: .66, ty: .54 },
-    portrait: { u: .68, v: .436, r: .195, tx: .68, ty: .40 },
+    portrait: { u: .60, v: .430, r: .229, tx: .60, ty: .38 },
   };
   const place = () => {
     const iw = img.naturalWidth, ih = img.naturalHeight;
