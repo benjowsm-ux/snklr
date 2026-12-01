@@ -95,6 +95,59 @@
         </div>
       </div>
     </section>
+
+    <!-- Watches: swipe rail after Tudor's collection cards. Each scene photo fades out into the page,
+         with the watch cut out and sitting where it fades. Placeholder photos until SNKLR's own.
+         BMW has no cut-out yet, so it's a photo-only card. -->
+    <section class="watches" id="watches" aria-label="Watches">
+      <div class="rail-wrap">
+        <ul class="cards" id="cards">
+          <li class="card">
+            <a href="#omega" aria-label="Omega Seamaster, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/omega-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Omega</span>Seamaster 300M</p>
+              <img class="card__watch" src="assets/img/watches/omega.webp" alt="Omega Seamaster 300M, blue dial, steel bracelet" loading="lazy" style="--w: 92%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card">
+            <a href="#breitling" aria-label="Breitling Navitimer, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/breitling-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Breitling</span>Navitimer</p>
+              <img class="card__watch" src="assets/img/watches/breitling.webp" alt="Breitling Navitimer chronograph, steel bracelet" loading="lazy" style="--w: 88%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card">
+            <a href="#richard-mille" aria-label="Richard Mille RM 030, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/richard-mille-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Richard Mille</span>RM 030</p>
+              <img class="card__watch card__watch--tall" src="assets/img/watches/richard-mille.webp" alt="Richard Mille RM 030, blue case, skeleton dial" loading="lazy" style="--w: 52%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card">
+            <a href="#boss" aria-label="Hugo Boss, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/boss-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Hugo Boss</span>Crystal Mesh</p>
+              <img class="card__watch" src="assets/img/watches/boss.webp" alt="Hugo Boss watch, crystal bezel, gold mesh bracelet" loading="lazy" style="--w: 74%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card card--photo">
+            <a href="#bmw" aria-label="BMW, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/bmw-tall.jpg" alt="Black watch on a driver's wrist, hand on a BMW steering wheel" loading="lazy"></div>
+              <p class="card__name"><span>BMW</span>Motorsport</p>
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+        </ul>
+        <div class="rail-nav">
+          <button id="cardsPrev" aria-label="Previous watch"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+          <button id="cardsNext" aria-label="Next watch"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="assets/js/site.js" defer></script>

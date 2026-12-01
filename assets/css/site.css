@@ -107,6 +107,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0 var(--gutter);
 }
 .bar__end { animation: fade .8s 1s both; }
+/* once the page scrolls past the top, the bar gets a dark glass floor so content slides under it */
+.bar::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: rgba(11, 11, 13, .82);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; transition: opacity .35s;
+}
+.is-scrolled .bar::before { opacity: 1; }
+.is-scrolled .corner { z-index: 25; }
 .word {
   grid-column: 2;
   /* tracking adds trailing space; pad the front so the word sits on true centre */
@@ -367,6 +376,109 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .glint { display: none; }
 }
 
+/* ---------- watches: swipe rail (after Tudor's collection cards) ---------- */
+/* no card boxes: each scene photo dissolves into the page itself, and the watch sits where
+   it fades, so the watch is what separates the picture from the page. Next card peeks in. */
+.watches { padding: clamp(56px, 9vh, 104px) 0 clamp(56px, 9vh, 96px); }
+.rail-wrap { position: relative; }
+.cards {
+  --card: clamp(272px, 78vw, 380px);
+  display: flex; gap: clamp(10px, 1.4vw, 20px);
+  /* starts right of the socials rail, so cards never slide under its icons */
+  margin: 0 0 0 var(--rail); padding: 0 var(--gutter) 6px;
+  list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter);
+  scrollbar-width: none;
+}
+.cards::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 var(--card); scroll-snap-align: start; }
+.card > a {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  height: 100%;
+  padding-bottom: 8px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card__scene {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+  /* soft at the sides and top, then a long fade to nothing at the bottom */
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 46%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 46%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+}
+.card__scene img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+/* shade the top only, so the name reads on bright photos */
+.card__scene::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 13, .6) 0%, rgba(11, 11, 13, .1) 40%, rgba(11, 11, 13, 0) 60%);
+}
+.card__name {
+  position: absolute; top: 26px; left: 0; right: 0; z-index: 2;
+  margin: 0; padding: 0 16px;
+  text-align: center;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 600; font-stretch: 108%;
+  letter-spacing: .02em; text-transform: uppercase;
+}
+.card__name span {
+  display: block; margin-bottom: 8px;
+  font: 400 .58rem/1 var(--mark); letter-spacing: .3em;
+  color: rgba(245, 246, 248, .78);
+}
+/* the watch: pulled up over the fade */
+.card__watch {
+  position: relative; z-index: 1;
+  width: var(--w, 86%); height: auto;
+  margin-top: -17%;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55));
+  transition: transform .9s var(--ease);
+}
+.card__watch--tall { margin-top: -24%; }
+.card__go {
+  margin-top: auto; padding-top: 22px;
+  position: relative;
+  font: 400 .6rem/1 var(--mark); letter-spacing: .26em; text-transform: uppercase;
+  color: var(--blue-hi);
+}
+.card__go::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 1px;
+  background: var(--blue); transform: scaleX(0); transform-origin: left;
+  transition: transform .38s var(--ease);
+}
+.card > a:hover .card__go::after, .card > a:focus-visible .card__go::after { transform: scaleX(1); }
+.card > a:hover .card__scene img { transform: scale(1.04); }
+.card > a:hover .card__watch { transform: translateY(-6px); }
+
+/* photo-only card (no cut-out yet): the photo runs the full height and fades out the same way */
+.card--photo .card__scene {
+  position: absolute; inset: 0; aspect-ratio: auto; height: 100%;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 8%, #000 62%, transparent 92%),
+    linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 8%, #000 62%, transparent 92%),
+    linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+.card--photo .card__go { z-index: 2; }
+
+/* desktop arrows: bare chevrons, no boxes */
+.rail-nav { display: flex; gap: 4px; justify-content: flex-end; padding: 18px var(--gutter) 0; }
+.rail-nav button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  background: none; border: 0; color: var(--quiet); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .25s, opacity .25s;
+}
+.rail-nav svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.rail-nav button:hover:not(:disabled), .rail-nav button:focus-visible { color: var(--blue-hi); outline: none; }
+.rail-nav button:disabled { opacity: .25; cursor: default; }
+
 /* ---------- phones / small tablets ---------- */
 @media (max-width: 860px) {
   :root { --rail: 64px; --bar-h: 64px; }
@@ -412,4 +524,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .stack { --w: 264px; margin-top: 26px; gap: 12px; }
   .btn--main { height: 46px; padding: 0; font-size: .7rem; }
   .btn--winter { height: 38px; padding: 0; font-size: .6rem; }
+
+  /* watches rail: no side rail on phones, so it lines up with the hero copy */
+  .cards { margin-left: 0; }
+  .rail-nav { display: none; }
 }

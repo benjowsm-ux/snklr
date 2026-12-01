@@ -59,6 +59,38 @@
     }, { passive: true });
   }
 
+  /* ---- bar: dark glass once the page has scrolled ---- */
+  const scrolled = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 24);
+  addEventListener('scroll', scrolled, { passive: true });
+  scrolled();
+
+  /* ---- watches rail: desktop arrows step one card, and dim at either end ---- */
+  const cards = $('cards');
+  if (cards) {
+    const prev = $('cardsPrev'), next = $('cardsNext');
+    const step = () => cards.querySelector('.card').offsetWidth + parseFloat(getComputedStyle(cards).columnGap || 0);
+    const maxLeft = () => cards.scrollWidth - cards.clientWidth;
+    // quick repeat clicks build on where the last click was heading, so none get lost mid-glide
+    let target = null, settle = 0;
+    const go = dir => {
+      const s = step(), from = target ?? cards.scrollLeft;
+      target = Math.max(0, Math.min(maxLeft(), (Math.round(from / s) + dir) * s));
+      cards.scrollTo({ left: target, behavior: calm ? 'auto' : 'smooth' });
+    };
+    const update = () => {
+      const max = maxLeft();
+      prev.disabled = (target ?? cards.scrollLeft) < 4;
+      next.disabled = (target ?? cards.scrollLeft) > max - 4;
+      clearTimeout(settle);
+      settle = setTimeout(() => { target = null; }, 160);
+    };
+    prev.addEventListener('click', () => { go(-1); update(); });
+    next.addEventListener('click', () => { go(1); update(); });
+    cards.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
   /* ---- menu + search ---- */
   const sheet = $('sheet'), search = $('search');
   const menuBtn = $('menuBtn'), searchBtn = $('searchBtn');
