@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SNKLR | Watches &amp; Accessories</title>
+  <meta name="description" content="High-grade watches and accessories.">
+  <meta name="theme-color" content="#0B0B0D">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero.jpg" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="assets/img/hero-mobile.jpg" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- Top-left corner: where the socials rail meets the bar. The S is the diamond. -->
+  <a class="corner" href="./" aria-label="SNKLR home">
+    <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+      <path class="mark__facets" d="M62 36L80 78L100 36L120 78L138 36M80 78L100 176M120 78L100 176"/>
+      <path class="mark__s" pathLength="1" d="M162 60L138 36H62L20 78H180L100 176L76 146.6"/>
+    </svg>
+  </a>
+
+  <aside class="rail" aria-label="Socials">
+    <a class="rd" href="#" aria-label="Vinted"><svg viewBox="0 0 24 24"><path d="M5.5 5.5L12 19l6.5-13.5"/></svg></a>
+    <a class="rd" href="#" aria-label="Whatnot"><svg viewBox="0 0 24 24"><path d="M3.5 6l3.6 12.5L12 9l4.9 9.5L20.5 6"/></svg></a>
+    <a class="rd" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20.2l1.3-3.9A8.4 8.4 0 1 1 8.6 19z"/><path d="M9 8.8c.2 3.2 2.9 5.9 6.2 6.2"/></svg></a>
+    <span class="rail__label">Socials</span>
+    <a class="rd" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+    <a class="rd" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.9l.4-3.3h-3.3V7.6c0-1 .3-1.6 1.7-1.6h1.7V3.1a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.2H7.4v3.3h2.8V21"/></svg></a>
+  </aside>
+
+  <header class="bar">
+    <a class="word" href="./" tabindex="-1">SNKLR</a>
+    <div class="bar__end">
+      <button class="rd" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4L20.5 20.5"/></svg>
+      </button>
+      <a class="rd" href="#bag" aria-label="Bag">
+        <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11l-1-12Zm4 0V7a2.5 2.5 0 0 1 5 0v1.5"/></svg>
+      </a>
+      <button class="rd rd--menu" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="panel search" id="search" hidden>
+    <form role="search" action="#">
+      <input type="search" name="q" placeholder="Search watches and accessories" aria-label="Search" autocomplete="off">
+    </form>
+  </div>
+
+  <nav class="panel sheet" id="sheet" aria-label="Main" hidden>
+    <button class="sheet__search" id="sheetSearch" type="button">Search</button>
+    <a href="#watches">Watches</a>
+    <a href="#accessories">Accessories</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <div class="sheet__social">
+      <a class="rd" href="#" aria-label="Vinted"><svg viewBox="0 0 24 24"><path d="M5.5 5.5L12 19l6.5-13.5"/></svg></a>
+      <a class="rd" href="#" aria-label="Whatnot"><svg viewBox="0 0 24 24"><path d="M3.5 6l3.6 12.5L12 9l4.9 9.5L20.5 6"/></svg></a>
+      <a class="rd" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20.2l1.3-3.9A8.4 8.4 0 1 1 8.6 19z"/><path d="M9 8.8c.2 3.2 2.9 5.9 6.2 6.2"/></svg></a>
+      <a class="rd" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+      <a class="rd" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.9l.4-3.3h-3.3V7.6c0-1 .3-1.6 1.7-1.6h1.7V3.1a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.2H7.4v3.3h2.8V21"/></svg></a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <!-- Photo: Gabriel Lenca on Unsplash (Unsplash License). Regraded and cropped; dial wordmark softened.
+           Tall screens get the portrait crop; site.js places the watch on whatever screen it lands on. -->
+      <div class="hero__media">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero-mobile.jpg">
+          <img class="hero__img" id="heroImg" src="assets/img/hero.jpg" alt="Close-up of a blue-dial chronograph on a man's wrist, navy suit cuff">
+        </picture>
+        <div class="hero__light" aria-hidden="true"></div>
+        <div class="glint" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="hero__velvet" aria-hidden="true"></div>
+
+      <div class="hero__copy">
+        <p class="hero__label">Watches &amp; Accessories</p>
+        <h1>Watches made to be noticed.</h1>
+        <p class="hero__lede">High-grade pieces and accessories, finished to the last detail.</p>
+        <!-- Main action, then Winter underneath: smaller and blue -->
+        <div class="stack">
+          <a class="btn btn--main" href="#watches"><span>Shop Watches</span></a>
+          <a class="btn btn--winter" href="#winter"><span>Winter Collection</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
