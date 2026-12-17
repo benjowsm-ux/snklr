@@ -58,6 +58,7 @@
   <nav class="panel sheet" id="sheet" aria-label="Main" hidden>
     <button class="sheet__search" id="sheetSearch" type="button">Search</button>
     <a href="#watches">Watches</a>
+    <a href="#winter">Winter</a>
     <a href="#accessories">Accessories</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
@@ -148,7 +149,89 @@
         </div>
       </div>
     </section>
+
+    <!-- Winter: generated snow (.claude/winter-scene.py), placeholder watch, live snowfall from site.js -->
+    <section class="winter" id="winter" aria-label="Winter Collection">
+      <div class="winter__scene" aria-hidden="true">
+        <img class="winter__bg" src="assets/img/winter.jpg" alt="" loading="lazy" width="2400" height="1350">
+        <img class="winter__watch" src="assets/img/watches/richard-mille.webp" alt="" loading="lazy" width="642" height="1000">
+        <img class="winter__snow" src="assets/img/winter-snow.webp" alt="" loading="lazy" width="2400" height="460">
+        <canvas class="winter__fall" id="fall"></canvas>
+      </div>
+      <div class="winter__copy">
+        <h2 class="h2">Winter Collection</h2>
+        <p class="say">Ice white, steel and deep blue.</p>
+        <a class="btn btn--main" href="#winter-collection"><span>View Collection</span></a>
+      </div>
+    </section>
+
+    <!-- Accessories: placeholders. Ring is cropped from the hero; strap and bracelet are Unsplash photos (Unsplash License) -->
+    <section class="acc" id="accessories" aria-labelledby="accTitle">
+      <h2 class="h2" id="accTitle">Accessories</h2>
+      <div class="acc__row">
+        <a class="acc__item acc__item--ring" href="#rings">
+          <div class="acc__pic"><img src="assets/img/acc-ring.jpg" alt="Polished silver ring on a man's hand" loading="lazy" width="960" height="720"></div>
+          <span class="acc__name">Rings</span>
+          <span class="go">Shop Rings</span>
+        </a>
+        <a class="acc__item acc__item--strap" href="#straps">
+          <div class="acc__pic"><img src="assets/img/acc-strap.jpg" alt="Blue and black leather watch straps in a presentation box" loading="lazy" width="1000" height="926"></div>
+          <span class="acc__name">Straps</span>
+          <span class="go">Shop Straps</span>
+        </a>
+        <a class="acc__item acc__item--bracelet" href="#bracelets">
+          <div class="acc__pic"><img src="assets/img/acc-bracelet.jpg" alt="Silver curb chain bracelet worn with a black suit" loading="lazy" width="860" height="1000"></div>
+          <span class="acc__name">Bracelets</span>
+          <span class="go">Shop Bracelets</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <svg class="gem" viewBox="10 28 180 156" role="img" aria-label="The SNKLR diamond with a different watch reflected in each face">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AA4FF" stop-opacity=".34"/><stop offset=".5" stop-color="#1B3FA8" stop-opacity=".3"/><stop offset="1" stop-color="#05070F" stop-opacity=".62"/></linearGradient>
+          <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8FF" stop-opacity=".2"/><stop offset=".45" stop-color="#2F6BFF" stop-opacity=".16"/><stop offset="1" stop-color="#05070F" stop-opacity=".58"/></linearGradient>
+          <clipPath id="f1"><polygon points="62,36 80,78 20,78"/></clipPath><clipPath id="f2"><polygon points="62,36 100,36 80,78"/></clipPath><clipPath id="f3"><polygon points="100,36 120,78 80,78"/></clipPath><clipPath id="f4"><polygon points="100,36 138,36 120,78"/></clipPath><clipPath id="f5"><polygon points="138,36 180,78 120,78"/></clipPath><clipPath id="f6"><polygon points="20,78 80,78 100,176"/></clipPath><clipPath id="f7"><polygon points="80,78 120,78 100,176"/></clipPath><clipPath id="f8"><polygon points="120,78 180,78 100,176"/></clipPath>
+        </defs>
+          <g clip-path="url(#f1)"><polygon points="62,36 80,78 20,78" fill="#0A1230"/><image href="assets/img/watches/omega-scene.jpg" x="14" y="30" width="76" height="57" preserveAspectRatio="xMidYMid slice"/><polygon points="62,36 80,78 20,78" fill="url(#g1)"/></g>
+          <g clip-path="url(#f2)"><polygon points="62,36 100,36 80,78" fill="#0A1230"/><image href="assets/img/watches/boss.webp" x="44" y="22" width="72" height="74" preserveAspectRatio="xMidYMid slice"/><polygon points="62,36 100,36 80,78" fill="url(#g2)"/></g>
+          <g clip-path="url(#f3)"><polygon points="100,36 120,78 80,78" fill="#0A1230"/><image href="assets/img/hero-mobile.jpg" x="52" y="-16" width="80" height="189" preserveAspectRatio="xMidYMid slice"/><polygon points="100,36 120,78 80,78" fill="url(#g1)"/></g>
+          <g clip-path="url(#f4)"><polygon points="100,36 138,36 120,78" fill="#0A1230"/><image href="assets/img/watches/bmw.webp" x="98" y="10" width="44" height="84" preserveAspectRatio="xMidYMid slice"/><polygon points="100,36 138,36 120,78" fill="url(#g2)"/></g>
+          <g clip-path="url(#f5)"><polygon points="138,36 180,78 120,78" fill="#0A1230"/><image href="assets/img/watches/omega-scene.jpg" x="112" y="30" width="76" height="57" preserveAspectRatio="xMidYMid slice"/><polygon points="138,36 180,78 120,78" fill="url(#g1)"/></g>
+          <g clip-path="url(#f6)"><polygon points="20,78 80,78 100,176" fill="#0A1230"/><image href="assets/img/watches/omega.webp" x="10" y="42" width="160" height="122" preserveAspectRatio="xMidYMid slice"/><polygon points="20,78 80,78 100,176" fill="url(#g2)"/></g>
+          <g clip-path="url(#f7)"><polygon points="80,78 120,78 100,176" fill="#0A1230"/><image href="assets/img/watches/richard-mille.webp" x="70" y="64" width="68" height="106" preserveAspectRatio="xMidYMid slice"/><polygon points="80,78 120,78 100,176" fill="url(#g1)"/></g>
+          <g clip-path="url(#f8)"><polygon points="120,78 180,78 100,176" fill="#0A1230"/><image href="assets/img/watches/breitling.webp" x="42" y="56" width="166" height="107" preserveAspectRatio="xMidYMid slice"/><polygon points="120,78 180,78 100,176" fill="url(#g2)"/></g>
+        <path class="gem__edge" d="M62 36L80 78L100 36L120 78L138 36M20 78H180M80 78L100 176L120 78M180 78L138 36H62L20 78L100 176Z"/>
+        <path class="gem__s" d="M162 60L138 36H62L20 78H180L100 176L76 146.6"/>
+      </svg>
+      <div>
+        <h2 class="h2" id="aboutTitle">The watch makes the outfit.</h2>
+        <p class="say">SNKLR sells watches, and the rings, straps and bracelets that go with them.</p>
+        <a class="go" href="#about-snklr">About SNKLR</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <h2 class="h2" id="contactTitle">Ask about a watch.</h2>
+      <p class="say">Message us on WhatsApp.</p>
+      <a class="btn btn--winter" href="#whatsapp"><span>WhatsApp</span></a>
+    </section>
   </main>
+
+  <footer class="foot">
+    <span class="foot__word" aria-hidden="true">SNKLR</span>
+    <div class="foot__row">
+      <nav aria-label="Footer">
+        <a href="#watches">Watches</a>
+        <a href="#winter">Winter</a>
+        <a href="#accessories">Accessories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span>&copy; 2026 SNKLR</span>
+    </div>
+  </footer>
 
   <script src="assets/js/site.js" defer></script>
 </body>

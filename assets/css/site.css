@@ -1,6 +1,8 @@
 /* SNKLR — charcoal black, electric blue, white. Velvet blacks, thin glass buttons, blue is the accent. */
 :root {
   --ink: #0B0B0D;
+  --deep: #06060E; /* the navy the hero photo sinks into; the page picks it up and lets it go slowly */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .084 0 0 0 -.0372'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --blue: #2F6BFF;
   --blue-hi: #5C8CFF;
   --line: #4F86FF;
@@ -295,7 +297,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__velvet {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(0deg, var(--ink) 0%, rgba(11, 11, 13, .6) 9%, rgba(11, 11, 13, 0) 24%),
+    linear-gradient(0deg, var(--deep) 0%, rgba(6, 6, 14, .86) 7%, rgba(6, 6, 14, .5) 16%, rgba(6, 6, 14, .18) 25%, rgba(6, 6, 14, 0) 34%),
     linear-gradient(105deg,
       rgba(7, 7, 9, .98) 0%,
       rgba(7, 7, 9, .95) 18%,
@@ -379,6 +381,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- watches: swipe rail (after Tudor's collection cards) ---------- */
 /* no card boxes: each scene photo dissolves into the page itself, and the watch sits where
    it fades, so the watch is what separates the picture from the page. Next card peeks in. */
+.watches {
+  /* starts on the exact colour the hero ends on, same grain, and drifts to charcoal over the whole section */
+  background: var(--grain), linear-gradient(180deg, var(--deep) 0%, var(--deep) 12%, var(--ink) 100%);
+}
 .watches { padding: clamp(56px, 9vh, 104px) 0 clamp(56px, 9vh, 96px); }
 .rail-wrap { position: relative; }
 .cards {
@@ -507,8 +513,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero__velvet {
     background:
       linear-gradient(0deg,
-        rgba(6, 6, 14, .88) 0%,
-        rgba(6, 6, 14, .7) 18%,
+        var(--deep) 0%,
+        rgba(6, 6, 14, .9) 8%,
+        rgba(6, 6, 14, .7) 20%,
         rgba(6, 6, 14, .42) 34%,
         rgba(6, 6, 14, .16) 46%,
         rgba(6, 6, 14, 0) 56%),
@@ -528,4 +535,131 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* watches rail: no side rail on phones, so it lines up with the hero copy */
   .cards { margin-left: 0; }
   .rail-nav { display: none; }
+}
+
+/* ---------- the rest of the homepage ---------- */
+body { background: var(--grain), var(--ink); }
+#accessories, #about, #contact { scroll-margin-top: 32px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.h2 {
+  margin: 0;
+  font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 300; font-stretch: 112%;
+  line-height: 1.04; letter-spacing: -.02em;
+}
+.say { margin: 18px 0 0; max-width: 27em; color: var(--quiet); font-size: 1.08rem; }
+.go {
+  position: relative; display: inline-block;
+  font: 400 .6rem/1 var(--mark); letter-spacing: .26em; text-transform: uppercase;
+  color: var(--blue-hi);
+}
+.go::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 1px;
+  background: var(--blue); transform: scaleX(0); transform-origin: left;
+  transition: transform .38s var(--ease);
+}
+a:hover > .go::after, a:focus-visible > .go::after, a.go:hover::after, a.go:focus-visible::after { transform: scaleX(1); }
+a.go, .acc__item { outline: none; }
+
+/* winter: the watch stands in the snow; the scene comes out of the page and sinks back into it */
+.winter {
+  --wl: 34%;                             /* where the watch stands */
+  --sw: max(100vw, 1300px);              /* snowbank width; its height follows */
+  --sh: calc(var(--sw) * .1917);
+  position: relative;
+  height: clamp(680px, 108svh, 1040px);
+  overflow: hidden;
+}
+.winter__scene {
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.12) 8%, rgba(0,0,0,.5) 19%, #000 33%, #000 80%, rgba(0,0,0,.45) 91%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.12) 8%, rgba(0,0,0,.5) 19%, #000 33%, #000 80%, rgba(0,0,0,.45) 91%, transparent 100%);
+}
+.winter__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--wl) 60%; }
+.winter__watch {
+  position: absolute; left: var(--wl); bottom: calc(var(--sh) * .62);
+  height: 62%; width: auto; max-width: none;
+  transform: translateX(-43%);           /* centres the case, not case + crown */
+}
+.winter__snow {
+  position: absolute; bottom: 0; left: var(--wl);
+  width: var(--sw); height: var(--sh); max-width: none;
+  transform: translateX(-34%);
+}
+.winter__fall { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.winter__copy {
+  position: absolute; left: 56%; right: var(--gutter); top: 46%;
+  transform: translateY(-50%);
+}
+.winter__copy .btn { width: 260px; margin-top: 34px; }
+
+/* accessories: one row, one height, three widths; names centred underneath like the watch cards */
+.acc {
+  margin-left: var(--rail);
+  padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(56px, 9vh, 104px);
+}
+.acc__row { display: grid; grid-template-columns: 1.32fr 1.08fr .86fr; gap: clamp(10px, 1.4vw, 20px); margin-top: clamp(20px, 3vh, 36px); }
+.acc__item { display: block; text-align: center; }
+.acc__pic {
+  overflow: hidden; aspect-ratio: var(--ar);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 64%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 64%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+.acc__item--ring { --ar: 1.32; }
+.acc__item--strap { --ar: 1.08; }
+.acc__item--bracelet { --ar: .86; }
+.acc__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.acc__item:hover .acc__pic img { transform: scale(1.035); }
+.acc__name { display: block; margin: 4px 0 14px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 600; font-stretch: 108%; letter-spacing: .02em; text-transform: uppercase; }
+
+/* about: the SNKLR diamond, a different watch caught in each face */
+.about {
+  margin-left: var(--rail);
+  padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(72px, 12vh, 140px);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 88px);
+}
+.gem { width: 100%; max-width: 680px; justify-self: center; overflow: visible; }
+.gem__edge { fill: none; stroke: rgba(190, 212, 255, .5); stroke-width: .5; stroke-linejoin: round; }
+.gem__s { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: miter; stroke-miterlimit: 10; filter: drop-shadow(0 0 5px rgba(47, 107, 255, .55)); }
+.about .go { margin-top: 34px; }
+
+/* contact + foot */
+.contact { margin-left: var(--rail); padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(64px, 10vh, 120px); text-align: center; }
+.contact .say { margin-inline: auto; }
+.contact .btn { width: 260px; margin-top: 34px; }
+.foot { margin-left: var(--rail); overflow: hidden; }
+.foot__word {
+  display: block; text-align: center; white-space: nowrap;
+  font: 400 clamp(3.2rem, 15.4vw, 17rem)/1 var(--mark);
+  letter-spacing: .06em; margin-right: -.06em;
+  background: linear-gradient(180deg, rgba(92, 140, 255, .62) 0%, rgba(47, 107, 255, .2) 55%, rgba(47, 107, 255, 0) 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.foot__row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 32px;
+  padding: 10px var(--gutter) 34px;
+  font-size: .86rem; color: var(--quiet);
+}
+.foot__row nav { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.foot__row a { transition: color .25s; }
+.foot__row a:hover, .foot__row a:focus-visible { color: var(--blue-hi); outline: none; }
+
+@media (max-width: 860px) {
+  .winter { --wl: 50%; --sw: 1000px; height: auto; }
+  .winter__scene { position: relative; inset: auto; height: 600px; }
+  .winter__bg { right: auto; left: 50%; width: auto; max-width: none; transform: translateX(-34%); }
+  .winter__watch { height: 60%; }
+  .winter__copy { position: relative; left: auto; right: auto; top: auto; transform: none; margin-top: -56px; padding: 0 var(--gutter) 56px; }
+  .acc, .about, .contact, .foot { margin-left: 0; }
+  .acc__row { grid-template-columns: 1fr 1fr; gap: 30px 6px; margin: 8px calc(var(--gutter) * -1) 0; }
+  .acc__item--ring { grid-column: 1 / -1; }
+  .acc__item--strap, .acc__item--bracelet { --ar: .9; }
+  .acc .go { letter-spacing: .16em; }
+  .about { grid-template-columns: 1fr; gap: 34px; }
+  .foot__row { padding-bottom: 28px; }
 }

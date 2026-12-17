@@ -91,6 +91,37 @@
     update();
   }
 
+  /* ---- winter: light snowfall, only while the section is on screen ---- */
+  const fall = $('fall');
+  if (fall && !calm) {
+    const ctx = fall.getContext('2d');
+    let W = 0, H = 0, flakes = [], raf = 0, last = 0;
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      W = fall.clientWidth; H = fall.clientHeight;
+      fall.width = W * d; fall.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      flakes = Array.from({ length: Math.round(Math.min(110, W * H / 9000)) }, () => {
+        const z = Math.random();
+        return { x: Math.random() * W, y: Math.random() * H, r: .6 + z * 1.9, v: 14 + z * 34, s: Math.random() * 6.3, a: .25 + z * .5 };
+      });
+    };
+    const tick = t => {
+      const dt = Math.min(.05, (t - last) / 1000); last = t;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#E6EEFF';
+      for (const f of flakes) {
+        f.y += f.v * dt; f.s += dt * .7; f.x += Math.sin(f.s) * 9 * dt;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.3); ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(fall);
+  }
+
   /* ---- menu + search ---- */
   const sheet = $('sheet'), search = $('search');
   const menuBtn = $('menuBtn'), searchBtn = $('searchBtn');
