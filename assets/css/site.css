@@ -539,7 +539,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- the rest of the homepage ---------- */
 body { background: var(--grain), var(--ink); }
-#accessories, #about, #contact { scroll-margin-top: 32px; }
+#jewellery, #about, #contact { scroll-margin-top: 32px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .h2 {
   margin: 0;
