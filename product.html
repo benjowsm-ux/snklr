@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SNKLR</title>
+  <meta name="description" content="Watches and jewellery from SNKLR.">
+  <meta name="theme-color" content="#0B0B0D">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pdp-page">
+  <!-- DRAFT, local only. One template for every listing: product.js fills it from assets/data/products.js
+       (product.html?id=SNK-004 etc). All products, photos and reviews are placeholders. -->
+
+  <a class="corner" href="./" aria-label="SNKLR home">
+    <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+      <path class="mark__facets" d="M62 36L80 78L100 36L120 78L138 36M80 78L100 176M120 78L100 176"/>
+      <path class="mark__s" pathLength="1" d="M162 60L138 36H62L20 78H180L100 176L76 146.6"/>
+    </svg>
+  </a>
+
+  <aside class="rail" aria-label="Socials">
+    <a class="rd" href="#" aria-label="Vinted"><svg viewBox="0 0 24 24"><path d="M5.5 5.5L12 19l6.5-13.5"/></svg></a>
+    <a class="rd" href="#" aria-label="Whatnot"><svg viewBox="0 0 24 24"><path d="M3.5 6l3.6 12.5L12 9l4.9 9.5L20.5 6"/></svg></a>
+    <a class="rd" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20.2l1.3-3.9A8.4 8.4 0 1 1 8.6 19z"/><path d="M9 8.8c.2 3.2 2.9 5.9 6.2 6.2"/></svg></a>
+    <span class="rail__label">Socials</span>
+    <a class="rd" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+    <a class="rd" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.9l.4-3.3h-3.3V7.6c0-1 .3-1.6 1.7-1.6h1.7V3.1a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.2H7.4v3.3h2.8V21"/></svg></a>
+  </aside>
+
+  <header class="bar">
+    <a class="word" href="./" tabindex="-1">SNKLR</a>
+    <div class="bar__end">
+      <button class="rd" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4L20.5 20.5"/></svg>
+      </button>
+      <a class="rd bag" href="#bag" aria-label="Bag" id="bagLink">
+        <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11l-1-12Zm4 0V7a2.5 2.5 0 0 1 5 0v1.5"/></svg>
+        <span class="bag__n" id="bagCount" hidden>1</span>
+      </a>
+      <button class="rd rd--menu" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="panel search" id="search" hidden>
+    <form role="search" action="#">
+      <input type="search" name="q" placeholder="Search watches and jewellery" aria-label="Search" autocomplete="off">
+    </form>
+  </div>
+
+  <nav class="panel sheet" id="sheet" aria-label="Main" hidden>
+    <button class="sheet__search" id="sheetSearch" type="button">Search</button>
+    <a href="./#watches">Watches</a>
+    <a href="./#winter">Winter</a>
+    <a href="./#jewellery">Jewellery</a>
+    <a href="./#about">About</a>
+    <a href="./#contact">Contact</a>
+    <div class="sheet__social">
+      <a class="rd" href="#" aria-label="Vinted"><svg viewBox="0 0 24 24"><path d="M5.5 5.5L12 19l6.5-13.5"/></svg></a>
+      <a class="rd" href="#" aria-label="Whatnot"><svg viewBox="0 0 24 24"><path d="M3.5 6l3.6 12.5L12 9l4.9 9.5L20.5 6"/></svg></a>
+      <a class="rd" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20.2l1.3-3.9A8.4 8.4 0 1 1 8.6 19z"/><path d="M9 8.8c.2 3.2 2.9 5.9 6.2 6.2"/></svg></a>
+      <a class="rd" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+      <a class="rd" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.9l.4-3.3h-3.3V7.6c0-1 .3-1.6 1.7-1.6h1.7V3.1a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.2H7.4v3.3h2.8V21"/></svg></a>
+    </div>
+  </nav>
+
+  <main>
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+
+    <section class="pd" aria-labelledby="pName">
+      <!-- gallery: thumbnails + main photo; hover the photo to zoom where the pointer is -->
+      <div class="pg" id="gallery">
+        <div class="pg__thumbs" id="thumbs"></div>
+        <div class="pg__main" id="mainPic">
+          <img id="mainImg" alt="">
+          <button class="pg__arrow pg__arrow--prev" id="picPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+          <button class="pg__arrow pg__arrow--next" id="picNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+          <span class="pg__count" id="picCount"></span>
+        </div>
+      </div>
+
+      <div class="pi">
+        <a class="pi__col" id="pCol" href="#collection"></a>
+        <h1 class="pi__name" id="pName"></h1>
+        <div class="pi__meta">
+          <a class="stars-link" href="#reviews" id="pRating"></a>
+          <span class="pi__sold" id="pSold"></span>
+        </div>
+        <p class="pi__price" id="pPrice"></p>
+        <p class="pi__state" id="pState"></p>
+        <p class="pi__fits" id="pFits" hidden></p>
+        <div class="opt" id="pOpt" hidden></div>
+
+        <div class="pi__buy" id="buyGo">
+          <div class="qty" aria-label="Quantity">
+            <button type="button" id="qtyDown" aria-label="One fewer">&minus;</button>
+            <input id="qty" type="text" inputmode="numeric" value="1" aria-label="Quantity">
+            <button type="button" id="qtyUp" aria-label="One more">+</button>
+          </div>
+          <button class="btn btn--winter btn--bag" id="addBag" type="button"><span>Add to Bag</span></button>
+          <button class="heart" id="heart" type="button" aria-pressed="false" aria-label="Save to favourites">
+            <svg viewBox="0 0 24 24"><path d="M12 20.3s-7.8-4.6-7.8-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.8 2.7c0 5.8-7.8 10.4-7.8 10.4Z"/></svg>
+            <span id="heartN"></span>
+          </button>
+        </div>
+        <a class="btn btn--main pi__ask" href="#whatsapp"><span>Ask on WhatsApp</span></a>
+
+        <ul class="facts">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.5h-11zM13.8 9.5h3.9l3.5 3.6v2.9h-7.4"/><circle cx="6.6" cy="17.2" r="1.9"/><circle cx="17.2" cy="17.2" r="1.9"/></svg>
+            <span id="pDelivery"></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1 1 0 0 1 0 1.4l-6.7 6.7a1 1 0 0 1-1.4 0z"/><circle cx="8.3" cy="8.3" r="1.4"/></svg>
+            <span>Product no. <b id="pSku"></b></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- the collection this piece belongs to: everything else grouped with it -->
+    <section class="sec coll" id="collection" aria-labelledby="collTitle">
+      <div class="sec__head">
+        <h2 class="sec__title" id="collTitle"></h2>
+        <p class="sec__line" id="collLine"></p>
+      </div>
+      <ul class="tiles" id="collList"></ul>
+    </section>
+
+    <section class="sec info" aria-label="Product information">
+      <div class="info__desc">
+        <h2 class="sec__title">Description</h2>
+        <div id="pDesc"></div>
+      </div>
+      <div class="info__spec">
+        <h2 class="sec__title">Specifications</h2>
+        <dl class="spec" id="pSpec"></dl>
+      </div>
+    </section>
+
+    <section class="sec reviews" id="reviews" aria-labelledby="revTitle">
+      <div class="rev__sum">
+        <h2 class="sec__title" id="revTitle">Reviews</h2>
+        <p class="rev__avg" id="revAvg"></p>
+        <div id="revStars"></div>
+        <p class="rev__count" id="revCount"></p>
+        <ul class="rev__bars" id="revBars"></ul>
+      </div>
+      <div>
+        <div class="rev__bar">
+          <p class="rev__more" id="revMore"></p>
+          <button class="btn btn--winter rev__write" id="revWrite" type="button" aria-expanded="false" aria-controls="revForm"><span>Write a Review</span></button>
+        </div>
+
+        <!-- customer reviews: sent to SNKLR to approve in the admin panel before they show (not wired up in this draft) -->
+        <form class="rform" id="revForm" hidden>
+          <fieldset class="rform__stars">
+            <legend>Your rating</legend>
+            <div id="rStars" role="radiogroup" aria-label="Rating"></div>
+          </fieldset>
+          <label>Your name<input name="name" required autocomplete="given-name" maxlength="40"></label>
+          <label>Your review<textarea name="text" required rows="4" maxlength="1000"></textarea></label>
+          <div class="rform__photos">
+            <label class="rform__add">
+              <svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.6-2h6.8l1.6 2h3v11H4z"/><circle cx="12" cy="12.8" r="3.4"/></svg>
+              Add photos
+              <input type="file" accept="image/*" multiple id="rFiles">
+            </label>
+            <ul id="rPreview"></ul>
+          </div>
+          <button class="btn btn--winter" type="submit"><span>Submit Review</span></button>
+          <p class="rform__done" id="rDone" hidden>Thanks. Your review will show once it's been checked.</p>
+        </form>
+
+        <ul class="rev__list" id="revList"></ul>
+      </div>
+    </section>
+
+    <!-- Browse the collection: the homepage watch rail -->
+    <section class="watches watches--more" aria-labelledby="moreTitle">
+      <h2 class="sec__title more__title" id="moreTitle">Browse the collection</h2>
+      <div class="rail-wrap">
+        <ul class="cards" id="cards">
+          <li class="card">
+            <a href="#breitling" aria-label="Breitling Navitimer, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/breitling-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Breitling</span>Navitimer</p>
+              <img class="card__watch" src="assets/img/watches/breitling.webp" alt="Breitling Navitimer chronograph, steel bracelet" loading="lazy" style="--w: 88%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card">
+            <a href="product.html" aria-label="Richard Mille RM 030, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/richard-mille-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Richard Mille</span>RM 030</p>
+              <img class="card__watch card__watch--tall" src="assets/img/watches/richard-mille.webp" alt="Richard Mille RM 030, blue case, skeleton dial" loading="lazy" style="--w: 52%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card">
+            <a href="#boss" aria-label="Hugo Boss, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/boss-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>Hugo Boss</span>Crystal Mesh</p>
+              <img class="card__watch" src="assets/img/watches/boss.webp" alt="Hugo Boss watch, crystal bezel, gold mesh bracelet" loading="lazy" style="--w: 74%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+          <li class="card">
+            <a href="#bmw" aria-label="BMW M Motorsport, view the watch">
+              <div class="card__scene"><img src="assets/img/watches/bmw-scene.jpg" alt="" loading="lazy"></div>
+              <p class="card__name"><span>BMW</span>M Motorsport</p>
+              <img class="card__watch card__watch--tall" src="assets/img/watches/bmw.webp" alt="BMW M Motorsport chronograph, black dial, M-stripe strap" loading="lazy" style="--w: 44%">
+              <span class="card__go">View the watch</span>
+            </a>
+          </li>
+        </ul>
+        <div class="rail-nav">
+          <button id="cardsPrev" aria-label="Previous watch"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+          <button id="cardsNext" aria-label="Next watch"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span class="foot__word" aria-hidden="true">SNKLR</span>
+    <div class="foot__row">
+      <nav aria-label="Footer">
+        <a href="./#watches">Watches</a>
+        <a href="./#winter">Winter</a>
+        <a href="./#jewellery">Jewellery</a>
+        <a href="./#about">About</a>
+        <a href="./#contact">Contact</a>
+      </nav>
+      <span>&copy; 2026 SNKLR</span>
+    </div>
+  </footer>
+
+  <!-- review photo viewer -->
+  <dialog class="lightbox" id="lightbox"><img alt=""><button type="button" aria-label="Close">&times;</button></dialog>
+
+  <!-- phones: slides up once the buy buttons have scrolled away -->
+  <div class="dock" id="dock" aria-hidden="true">
+    <div class="dock__name"><span id="dockName"></span><b id="dockPrice"></b></div>
+    <button class="btn btn--winter btn--bag" type="button" tabindex="-1"><span>Add to Bag</span></button>
+  </div>
+
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/data/products.js" defer></script>
+  <script src="assets/js/product.js" defer></script>
+</body>
+</html>

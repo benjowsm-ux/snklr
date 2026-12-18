@@ -1,7 +1,9 @@
 (() => {
   const $ = id => document.getElementById(id);
   const hero = $('hero'), img = $('heroImg');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (hero) {
   /* ---- headline: wrap each word so it can rise from behind a mask ---- */
   const h1 = hero.querySelector('h1');
   h1.innerHTML = h1.textContent.trim().split(/\s+/)
@@ -46,7 +48,6 @@
   document.fonts?.ready.then(place);   // the headline's wrap moves the label
 
   /* ---- depth: the photo drifts a few pixels against the mouse ---- */
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let raf = 0, mx = 0, my = 0;
     addEventListener('pointermove', e => {
@@ -58,6 +59,7 @@
       });
     }, { passive: true });
   }
+  } // hero
 
   /* ---- bar: dark glass once the page has scrolled ---- */
   const scrolled = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 24);
